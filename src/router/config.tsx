@@ -5,6 +5,7 @@ import DashboardPage from '../pages/dashboard/page';
 import InventoryPage from '../pages/inventory/page';
 import MovementsPage from '../pages/movements/page';
 import ReportsPage from '../pages/reports/page';
+import DatabaseSetupPage from '../pages/database/page';
 import NotFound from '../pages/NotFound';
 
 const routes: RouteObject[] = [
@@ -27,6 +28,10 @@ const routes: RouteObject[] = [
   {
     path: '/reports',
     element: <ReportsPage />
+  },
+  {
+    path: '/database',
+    element: <DatabaseSetupPage />
   },
   {
     path: '*',

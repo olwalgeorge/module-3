@@ -11,6 +11,7 @@ const Navbar: React.FC = () => {
     if (path === '/inventory') return 'inventory';
     if (path === '/movements') return 'movements';
     if (path === '/reports') return 'reports';
+    if (path === '/database') return 'database';
     return 'dashboard';
   };
 
@@ -20,7 +21,8 @@ const Navbar: React.FC = () => {
     { id: 'dashboard', path: '/dashboard', label: 'Dashboard', icon: 'ri-dashboard-line' },
     { id: 'inventory', path: '/inventory', label: 'Inventory', icon: 'ri-archive-line' },
     { id: 'movements', path: '/movements', label: 'Movements', icon: 'ri-exchange-line' },
-    { id: 'reports', path: '/reports', label: 'Reports', icon: 'ri-bar-chart-line' }
+    { id: 'reports', path: '/reports', label: 'Reports', icon: 'ri-bar-chart-line' },
+    { id: 'database', path: '/database', label: 'Database', icon: 'ri-database-line' }
   ];
 
   const handleNavClick = (item: typeof navItems[0]) => {
