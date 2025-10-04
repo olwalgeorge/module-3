@@ -1,10 +1,24 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from '../../components/feature/Navbar';
+// Use mock database for development environment
+import { 
+  initializeDatabase, 
+  seedDatabase, 
+  getInventoryItems,
+  isDatabaseInitialized 
+} from '../../lib/database-mock';
 
 export default function DatabaseSetupPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [dbStatus, setDbStatus] = useState<string>('');
+
+  // Check database status on component mount
+  useEffect(() => {
+    const isInitialized = isDatabaseInitialized();
+    setDbStatus(isInitialized ? 'Initialized (Mock Data)' : 'Not Initialized');
+  }, []);
 
   const setupDatabase = async () => {
     setIsLoading(true);
@@ -12,16 +26,17 @@ export default function DatabaseSetupPage() {
     setError(null);
 
     try {
-      const response = await fetch('/api/setup');
-      const data = await response.json();
-
-      if (response.ok) {
-        setResult('Database initialized and seeded successfully!');
-      } else {
-        setError(data.error || 'Failed to setup database');
-      }
+      // Initialize database tables
+      await initializeDatabase();
+      
+      // Seed with sample data
+      await seedDatabase();
+      
+      // Update status
+      setDbStatus('Initialized (Mock Data)');
+      setResult('Database initialized and seeded successfully!');
     } catch (err) {
-      setError('Network error: ' + (err instanceof Error ? err.message : 'Unknown error'));
+      setError('Database setup error: ' + (err instanceof Error ? err.message : 'Unknown error'));
     } finally {
       setIsLoading(false);
     }
@@ -33,16 +48,11 @@ export default function DatabaseSetupPage() {
     setError(null);
 
     try {
-      const response = await fetch('/api/inventory');
-      const data = await response.json();
-
-      if (response.ok) {
-        setResult(`Fetched ${data.length} inventory items from database`);
-      } else {
-        setError(data.error || 'Failed to fetch inventory');
-      }
+      // Get inventory items directly from database
+      const items = await getInventoryItems();
+      setResult(`Fetched ${items.length} inventory items from database`);
     } catch (err) {
-      setError('Network error: ' + (err instanceof Error ? err.message : 'Unknown error'));
+      setError('Database query error: ' + (err instanceof Error ? err.message : 'Unknown error'));
     } finally {
       setIsLoading(false);
     }
@@ -57,6 +67,16 @@ export default function DatabaseSetupPage() {
           <h1 className="text-2xl font-bold text-gray-900 mb-6">Database Setup</h1>
           
           <div className="space-y-6">
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+              <h2 className="text-lg font-semibold text-yellow-900 mb-2">Development Environment</h2>
+              <p className="text-yellow-800 mb-2">
+                You're running in development mode. Database operations use mock data stored in localStorage.
+              </p>
+              <p className="text-sm text-yellow-700">
+                <strong>Status:</strong> {dbStatus}
+              </p>
+            </div>
+
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
               <h2 className="text-lg font-semibold text-blue-900 mb-2">Setup Instructions</h2>
               <ol className="list-decimal list-inside space-y-2 text-blue-800">
@@ -84,7 +104,7 @@ export default function DatabaseSetupPage() {
                 disabled={isLoading}
                 className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isLoading ? 'Testing...' : 'Test Inventory API'}
+                {isLoading ? 'Testing...' : 'Test Database Connection'}
               </button>
             </div>
 

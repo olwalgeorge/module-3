@@ -1,5 +1,16 @@
 import { sql } from '@vercel/postgres';
 
+// For development, we need to configure the connection manually
+// In production (Vercel), the environment variables are automatically available
+if (typeof window === 'undefined') {
+  // Server-side (Node.js environment)
+  // Environment variables are available via process.env
+} else {
+  // Client-side (browser environment)
+  // We need to create a mock or handle this differently
+  console.warn('Database operations should ideally run on the server side');
+}
+
 // Database connection utility
 export const db = sql;
 
