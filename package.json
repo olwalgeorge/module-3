@@ -1,7 +1,8 @@
 {
-  "name": "react",
+  "name": "inventory-pro",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "A comprehensive inventory management application built with React, TypeScript, and Vite",
   "type": "module",
   "scripts": {
     "dev": "vite",
